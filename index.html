@@ -46,14 +46,129 @@
 
   <style>
     :root {
-      --bg-page: #f4f8ff;
-      --bg-surface: #ffffff;
+      --bg-page: #f0f5ff;
+      --bg-surface: rgba(255, 255, 255, 0.94);
       --bg-subtle: #eff6ff;
       --text-main: #0f172a;
       --text-muted: #475569;
-      --border-soft: #dbeafe;
+      --border-soft: rgba(191, 219, 254, 0.85);
       --accent-primary: #1d4ed8;
       --accent-hover: #1e40af;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #050a15;
+      --bg-surface: rgba(15, 23, 42, 0.9);
+      --bg-subtle: #172554;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-soft: rgba(30, 41, 59, 0.9);
+      --accent-primary: #3b82f6;
+      --accent-hover: #60a5fa;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: rgba(29, 78, 216, 0.14);
+    }
+
+    body {
+      font-family: "Inter", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.12) 0px, transparent 52%),
+        radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.09) 0px, transparent 48%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      font-size: 15px;
+      line-height: 1.5;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    html[data-theme="dark"] body {
+      background-image:
+        radial-gradient(at 0% 0%, rgba(29, 78, 216, 0.18) 0px, transparent 52%),
+        radial-gradient(at 100% 0%, rgba(67, 56, 202, 0.14) 0px, transparent 48%);
+    }
+
+    .surface-card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-soft);
+      border-radius: 1.35rem;
+      box-shadow:
+        0 10px 30px -10px rgba(29, 78, 216, 0.10),
+        0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .surface-card:hover {
+      box-shadow:
+        0 16px 36px -12px rgba(29, 78, 216, 0.15),
+        0 4px 10px -2px rgba(15, 23, 42, 0.05);
+    }
+
+    html[data-theme="dark"] .surface-card {
+      box-shadow:
+        0 14px 34px -12px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .kpi-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3.5px;
+      background: linear-gradient(90deg, #1d4ed8, #3b82f6, #6366f1);
+      opacity: 0.9;
+    }
+
+    .premium-gradient-btn {
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #3b82f6 100%);
+      box-shadow: 0 6px 18px -4px rgba(29, 78, 216, 0.42);
+    }
+
+    .premium-gradient-btn:hover {
+      background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 60%, #2563eb 100%);
+      transform: translateY(-1px);
+    }
+
+    /* Generous mobile touch ergonomics and readable inputs */
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+      min-height: 44px;
+      font-size: 16px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    @media (min-width: 768px) {
+      input:not([type="checkbox"]):not([type="radio"]),
+      select,
+      textarea {
+        font-size: 0.875rem;
+      }
+    }
+
+    .touch-btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .touch-btn:active {
+      transform: scale(0.98);
     }
 
     html[data-theme="dark"] {
@@ -259,17 +374,17 @@
     <div id="sidebarBackdrop" onclick="closeSidebar()" class="fixed inset-0 z-40 bg-slate-950/50 hidden md:hidden"></div>
 
     <!-- Desktop & Mobile Drawer Sidebar -->
-    <aside id="sidebar" class="fixed md:sticky top-0 left-0 z-50 md:z-20 h-screen w-72 md:w-64 shrink-0 bg-white dark:bg-slate-900 border-r border-blue-100 dark:border-slate-800 flex flex-col justify-between transition-transform duration-200 -translate-x-full md:translate-x-0">
+    <aside id="sidebar" class="fixed md:sticky top-0 left-0 z-50 md:z-20 h-screen w-72 md:w-64 shrink-0 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-r border-blue-100/80 dark:border-slate-800 flex flex-col justify-between transition-transform duration-200 -translate-x-full md:translate-x-0 shadow-xl md:shadow-none">
       <div class="p-4 space-y-4 overflow-y-auto">
         <!-- Brand Header -->
-        <div class="flex items-center justify-between gap-2 pb-3 border-b border-blue-100 dark:border-slate-800">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-10 h-10 rounded-xl bg-blue-700 text-white flex items-center justify-center font-extrabold text-sm shrink-0 shadow-sm">
+        <div class="flex items-center justify-between gap-2 pb-3.5 border-b border-blue-100 dark:border-slate-800">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-700 text-white flex items-center justify-center font-extrabold text-sm shrink-0 shadow-md shadow-blue-700/25">
               BCS
             </div>
             <div class="min-w-0">
-              <p class="text-xs font-extrabold tracking-tight text-blue-800 dark:text-blue-300 truncate">BCS &amp; JOB PREP</p>
-              <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">Preparation Master</p>
+              <p class="text-xs font-extrabold tracking-tight text-blue-900 dark:text-blue-200 truncate">BCS &amp; JOB PREP</p>
+              <p class="text-[11px] font-semibold text-blue-600/80 dark:text-blue-400 truncate">Master Edition</p>
             </div>
           </div>
           <button type="button" onclick="closeSidebar()" class="touch-btn md:hidden px-2.5 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer" aria-label="Close Menu">
@@ -333,16 +448,16 @@
     <div class="flex-1 min-w-0 flex flex-col pb-24 md:pb-8">
 
       <!-- Sticky Mobile-First Top Header -->
-      <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-blue-100 dark:border-slate-800 px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border-b border-blue-100/80 dark:border-slate-800 px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-2 shadow-sm shadow-blue-900/[0.03]">
         <div class="flex items-center gap-2.5 min-w-0">
-          <button type="button" onclick="openSidebar()" class="touch-btn px-2.5 rounded-xl bg-blue-50 dark:bg-slate-800 text-blue-700 dark:text-blue-300 font-extrabold cursor-pointer shrink-0" aria-label="Open Menu">
+          <button type="button" onclick="openSidebar()" class="touch-btn px-2.5 rounded-xl bg-blue-50 dark:bg-slate-800 text-blue-700 dark:text-blue-300 font-extrabold cursor-pointer shrink-0 border border-blue-100 dark:border-slate-700" aria-label="Open Menu">
             ☰
           </button>
           <div class="min-w-0">
-            <h1 id="pageTitle" class="text-sm sm:text-xl font-extrabold text-blue-900 dark:text-white truncate">
+            <h1 id="pageTitle" class="text-sm sm:text-xl font-extrabold tracking-tight text-blue-950 dark:text-white truncate">
               Dashboard
             </h1>
-            <p id="pageSubtitle" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate"></p>
+            <p id="pageSubtitle" class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 truncate"></p>
           </div>
         </div>
 
@@ -385,30 +500,42 @@
         <section id="view-dashboard" class="view-section space-y-5 sm:space-y-6">
           <!-- KPI Summary Grid -->
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            <div class="surface-card p-4 sm:p-5">
-              <p class="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400">Hours Studied Today</p>
-              <p id="dashHoursToday" class="text-2xl sm:text-3xl font-extrabold text-blue-700 dark:text-blue-400 mt-1">0h</p>
-              <p id="dashTargetText" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1">Target: 8h</p>
+            <div class="surface-card kpi-card p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-1">
+                <p class="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400">Hours Studied Today</p>
+                <span class="w-7 h-7 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 flex items-center justify-center text-xs">⏱️</span>
+              </div>
+              <p id="dashHoursToday" class="text-2xl sm:text-3xl font-extrabold text-blue-700 dark:text-blue-400 mt-1.5">0h</p>
+              <p id="dashTargetText" class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Target: 8h</p>
             </div>
 
-            <div class="surface-card p-4 sm:p-5">
-              <p class="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400">Daily Progress</p>
-              <p id="dashProgressPct" class="text-2xl sm:text-3xl font-extrabold text-blue-700 dark:text-blue-400 mt-1">0%</p>
+            <div class="surface-card kpi-card p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-1">
+                <p class="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400">Daily Progress</p>
+                <span class="w-7 h-7 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 flex items-center justify-center text-xs">📈</span>
+              </div>
+              <p id="dashProgressPct" class="text-2xl sm:text-3xl font-extrabold text-blue-700 dark:text-blue-400 mt-1.5">0%</p>
               <div class="w-full h-2 bg-blue-100 dark:bg-slate-800 rounded-full mt-2 overflow-hidden">
-                <div id="dashProgressBar" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+                <div id="dashProgressBar" class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
               </div>
             </div>
 
-            <div class="surface-card p-4 sm:p-5">
-              <p class="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400">Tasks Completed</p>
-              <p id="dashTasksSummary" class="text-2xl sm:text-3xl font-extrabold text-blue-700 dark:text-blue-400 mt-1">0 / 0</p>
-              <p id="dashPendingTasksCount" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1">0 pending</p>
+            <div class="surface-card kpi-card p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-1">
+                <p class="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400">Tasks Completed</p>
+                <span class="w-7 h-7 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 flex items-center justify-center text-xs">✅</span>
+              </div>
+              <p id="dashTasksSummary" class="text-2xl sm:text-3xl font-extrabold text-blue-700 dark:text-blue-400 mt-1.5">0 / 0</p>
+              <p id="dashPendingTasksCount" class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">0 pending</p>
             </div>
 
-            <div class="surface-card p-4 sm:p-5">
-              <p class="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400">Current Study Streak</p>
-              <p id="dashStreak" class="text-2xl sm:text-3xl font-extrabold text-blue-700 dark:text-blue-400 mt-1">0 Days</p>
-              <p id="dashChallengeStatus" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1">Daily Consistency</p>
+            <div class="surface-card kpi-card p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-1">
+                <p class="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400">Current Study Streak</p>
+                <span class="w-7 h-7 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 flex items-center justify-center text-xs">🔥</span>
+              </div>
+              <p id="dashStreak" class="text-2xl sm:text-3xl font-extrabold text-blue-700 dark:text-blue-400 mt-1.5">0 Days</p>
+              <p id="dashChallengeStatus" class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Daily Consistency</p>
             </div>
           </div>
 
@@ -587,7 +714,7 @@
               </div>
 
               <div class="flex items-end">
-                <button type="submit" class="touch-btn w-full px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm transition cursor-pointer">
+                <button type="submit" class="touch-btn premium-gradient-btn w-full px-4 py-2.5 rounded-xl text-white font-bold text-sm transition cursor-pointer">
                   Save Routine Slot
                 </button>
               </div>
@@ -804,7 +931,7 @@
             <div class="flex items-center justify-between gap-3">
               <div>
                 <h3 class="text-base sm:text-lg font-extrabold">Subject &amp; Chapter Syllabus Tracker</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Add chapters &amp; topics under any subject and track completion percentage.</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Add custom subjects or chapters &amp; topics and track completion percentage.</p>
               </div>
               <div class="text-right">
                 <span id="overallSyllabusPct" class="text-2xl font-extrabold text-blue-700 dark:text-blue-400">0%</span>
@@ -812,8 +939,16 @@
               </div>
             </div>
             <div class="w-full h-2.5 bg-blue-100 dark:bg-slate-800 rounded-full overflow-hidden">
-              <div id="overallSyllabusBar" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+              <div id="overallSyllabusBar" class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
             </div>
+
+            <!-- Add Custom Subject Bar -->
+            <form id="customSubjectForm" class="flex flex-col sm:flex-row gap-2.5 p-3 rounded-2xl bg-blue-50/70 dark:bg-slate-800/60 border border-blue-100 dark:border-slate-700">
+              <input id="newCustomSubjectName" type="text" required placeholder="নতুন বিষয় যোগ করুন (e.g. কম্পিউটার ও তথ্য প্রযুক্তি / Model Revision)..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900" />
+              <button type="submit" class="touch-btn px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs sm:text-sm shrink-0 cursor-pointer">
+                + Add Custom Subject
+              </button>
+            </form>
 
             <form id="chapterForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
               <div>
@@ -834,7 +969,7 @@
                 </select>
               </div>
               <div class="flex items-end">
-                <button type="submit" class="touch-btn w-full px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm transition cursor-pointer">
+                <button type="submit" class="touch-btn premium-gradient-btn w-full px-4 py-2 rounded-xl text-white font-bold text-sm transition cursor-pointer">
                   + Add Topic
                 </button>
               </div>
@@ -1320,7 +1455,7 @@
        ========================================================================= */
     const STORAGE_KEY = 'BCS_JOB_PREP_MASTER_STATE_V1';
 
-    const SUBJECTS = [
+    const DEFAULT_SUBJECTS = [
       'বাংলা ভাষা ও সাহিত্য',
       'English Grammar & Literature',
       'বাংলাদেশ বিষয়াবলি',
@@ -1333,6 +1468,22 @@
       'নৈতিকতা, মূল্যবোধ ও সুশাসন',
       'ব্যাংক ও অন্যান্য চাকরির প্রস্তুতি'
     ];
+
+    function getAllSubjects() {
+      const custom = (typeof state !== 'undefined' && state && Array.isArray(state.customSubjects))
+        ? state.customSubjects
+        : [];
+      const seen = new Set();
+      const merged = [];
+      [...DEFAULT_SUBJECTS, ...custom].forEach((s) => {
+        const clean = String(s || '').trim();
+        if (clean && !seen.has(clean)) {
+          seen.add(clean);
+          merged.push(clean);
+        }
+      });
+      return merged;
+    }
 
     const PERIOD_META = {
       morning: {
@@ -1483,6 +1634,7 @@
           defaultView: 'dashboard',
           autoOpenView: false
         },
+        customSubjects: [],
         routines: includeSampleData ? [
           {
             id: 'rt-1',
@@ -1672,6 +1824,7 @@
         target.homeScreenConfig.defaultView = source.homeScreenConfig.defaultView || 'dashboard';
         target.homeScreenConfig.autoOpenView = Boolean(source.homeScreenConfig.autoOpenView);
       }
+      if (Array.isArray(source.customSubjects)) target.customSubjects = source.customSubjects;
       if (Array.isArray(source.routines)) target.routines = source.routines;
       if (Array.isArray(source.alarms)) target.alarms = source.alarms;
       if (Array.isArray(source.tasks)) target.tasks = source.tasks;
@@ -1695,6 +1848,9 @@
         showToast('Storage unavailable or full.', 'warning');
       }
     }
+
+    // Initialize global application state immediately so all dropdowns & views work
+    let state = loadState();
 
     /* =========================================================================
        3. UI HELPERS, THEME, LANGUAGE & NAVIGATION
@@ -1792,11 +1948,14 @@
     }
 
     function populateSubjectSelects() {
+      const subjectsList = getAllSubjects();
       document.querySelectorAll('.routine-subject-select').forEach((sel) => {
         const prev = sel.value;
-        sel.innerHTML = SUBJECTS.map((subj) => `<option value="${escapeHtml(subj)}">${escapeHtml(subj)}</option>`).join('');
-        if (prev && SUBJECTS.includes(prev)) {
+        sel.innerHTML = subjectsList.map((subj) => `<option value="${escapeHtml(subj)}">${escapeHtml(subj)}</option>`).join('');
+        if (prev && subjectsList.includes(prev)) {
           sel.value = prev;
+        } else if (subjectsList.length > 0) {
+          sel.value = subjectsList[0];
         }
       });
     }
@@ -2201,9 +2360,10 @@
     }
 
     function resetRoutineForm() {
+      const subjectsList = getAllSubjects();
       document.getElementById('routineEditId').value = '';
       document.getElementById('routineFormHeading').textContent = 'Add / Edit Study Routine Slot';
-      document.getElementById('routineSubject').value = SUBJECTS[0];
+      document.getElementById('routineSubject').value = subjectsList[0] || '';
       document.getElementById('routinePeriod').value = 'morning';
       document.getElementById('routineDate').value = getTodayIso();
       document.getElementById('routinePriority').value = 'Medium';
@@ -2277,9 +2437,17 @@
     function editRoutineSlot(id) {
       const item = state.routines.find((r) => r.id === id);
       if (!item) return;
+      populateSubjectSelects();
+      const subjSelect = document.getElementById('routineSubject');
+      if (item.subject && !Array.from(subjSelect.options).some((o) => o.value === item.subject)) {
+        const opt = document.createElement('option');
+        opt.value = item.subject;
+        opt.textContent = item.subject;
+        subjSelect.appendChild(opt);
+      }
       document.getElementById('routineEditId').value = item.id;
       document.getElementById('routineFormHeading').textContent = 'Edit Study Routine Slot';
-      document.getElementById('routineSubject').value = item.subject;
+      subjSelect.value = item.subject;
       document.getElementById('routinePeriod').value = item.period || 'morning';
       document.getElementById('routineDate').value = item.date;
       document.getElementById('routinePriority').value = item.priority || 'Medium';
@@ -2811,7 +2979,8 @@
 
     function completePomodoroSession() {
       pausePomodoro();
-      const subject = document.getElementById('pomoSubject')?.value || SUBJECTS[0];
+      const subjectsList = getAllSubjects();
+      const subject = document.getElementById('pomoSubject')?.value || subjectsList[0] || 'General Study';
       const now = new Date();
       const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 
@@ -3008,6 +3177,36 @@
     /* =========================================================================
        10. SUBJECT & CHAPTER SYLLABUS TRACKER
        ========================================================================= */
+    document.getElementById('customSubjectForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('newCustomSubjectName');
+      const name = (input?.value || '').trim();
+      if (!name) return;
+
+      const existing = getAllSubjects();
+      if (existing.some((s) => s.toLowerCase() === name.toLowerCase())) {
+        showToast('এই বিষয়টি ইতিমধ্যে তালিকায় আছে!', 'warning');
+        return;
+      }
+
+      if (!Array.isArray(state.customSubjects)) state.customSubjects = [];
+      state.customSubjects.push(name);
+      saveState();
+      populateSubjectSelects();
+      input.value = '';
+      renderSubjects();
+      showToast(`"${name}" বিষয়টি যুক্ত হয়েছে!`, 'success');
+    });
+
+    function deleteCustomSubject(subjName) {
+      if (!Array.isArray(state.customSubjects)) return;
+      state.customSubjects = state.customSubjects.filter((s) => s !== subjName);
+      saveState();
+      populateSubjectSelects();
+      renderSubjects();
+      showToast('Custom subject removed.', 'info');
+    }
+
     document.getElementById('chapterForm')?.addEventListener('submit', (e) => {
       e.preventDefault();
       const subject = document.getElementById('chapterSubject').value;
@@ -3042,6 +3241,7 @@
     }
 
     function renderSubjects() {
+      const subjectsList = getAllSubjects();
       const totalCh = state.chapters.length;
       const doneCh = state.chapters.filter((c) => c.status === 'Completed').length;
       const overallPct = totalCh > 0 ? Math.round((doneCh / totalCh) * 100) : 0;
@@ -3052,19 +3252,26 @@
       const grid = document.getElementById('subjectsGridContainer');
       if (!grid) return;
 
-      grid.innerHTML = SUBJECTS.map((subj) => {
+      grid.innerHTML = subjectsList.map((subj) => {
         const items = state.chapters.filter((c) => c.subject === subj);
         const completedCount = items.filter((c) => c.status === 'Completed').length;
         const pct = items.length > 0 ? Math.round((completedCount / items.length) * 100) : 0;
+        const isCustom = Array.isArray(state.customSubjects) && state.customSubjects.includes(subj);
 
         return `
           <div class="surface-card p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <h4 class="font-extrabold text-sm text-blue-900 dark:text-blue-200">${escapeHtml(subj)}</h4>
-              <span class="text-xs font-extrabold text-blue-700 dark:text-blue-400">${pct}%</span>
+              <div class="flex items-center gap-2 min-w-0">
+                <h4 class="font-extrabold text-sm text-blue-900 dark:text-blue-200 truncate">${escapeHtml(subj)}</h4>
+                ${isCustom ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200 shrink-0">Custom</span>` : ''}
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-xs font-extrabold text-blue-700 dark:text-blue-400">${pct}%</span>
+                ${isCustom ? `<button type="button" onclick="deleteCustomSubject('${escapeHtml(subj).replace(/'/g, "\\'")}')" class="text-xs font-bold text-rose-500 hover:text-rose-700 cursor-pointer" title="Delete Custom Subject">🗑</button>` : ''}
+              </div>
             </div>
             <div class="w-full h-1.5 bg-blue-100 dark:bg-slate-800 rounded-full overflow-hidden">
-              <div class="h-full bg-blue-600 rounded-full" style="width: ${pct}%"></div>
+              <div class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full" style="width: ${pct}%"></div>
             </div>
             <div class="space-y-1.5 max-h-44 overflow-y-auto">
               ${items.length ? items.map((c) => `
@@ -3354,6 +3561,7 @@
     let targetVsActualChartInstance = null;
 
     function renderProgressReport() {
+      const subjectsList = getAllSubjects();
       const today = getTodayIso();
       const todayHours = getHoursForDate(today);
       const targetHours = Number(state.settings.dailyTargetHours) || 8;
@@ -3367,7 +3575,7 @@
       document.getElementById('progStreak').textContent = `${calculateStudyStreak()} Days`;
 
       const subjTotals = {};
-      SUBJECTS.forEach((s) => { subjTotals[s] = 0; });
+      subjectsList.forEach((s) => { subjTotals[s] = 0; });
       state.studyLogs.forEach((l) => {
         if (subjTotals[l.subject] !== undefined) subjTotals[l.subject] += Number(l.hours) || 0;
       });
@@ -3375,28 +3583,29 @@
         if (subjTotals[r.subject] !== undefined) subjTotals[r.subject] += Number(r.durationHours) || 0;
       });
 
-      let weakestSubject = SUBJECTS[0];
+      let weakestSubject = subjectsList[0] || 'N/A';
       let minVal = Infinity;
-      SUBJECTS.forEach((s) => {
+      subjectsList.forEach((s) => {
         if (subjTotals[s] < minVal) {
           minVal = subjTotals[s];
           weakestSubject = s;
         }
       });
-      document.getElementById('progWeakSubject').textContent = `${weakestSubject} (${Math.round(minVal * 10) / 10}h)`;
+      document.getElementById('progWeakSubject').textContent = `${weakestSubject} (${Math.round((minVal === Infinity ? 0 : minVal) * 10) / 10}h)`;
 
       renderProgressCharts(subjTotals, targetHours);
     }
 
     function renderProgressCharts(subjTotals = null, targetHours = null) {
       if (typeof Chart === 'undefined') return;
+      const subjectsList = getAllSubjects();
       const isDark = state.settings.theme === 'dark';
       const gridColor = isDark ? 'rgba(148,163,184,0.15)' : 'rgba(15,23,42,0.08)';
       const tickColor = isDark ? '#cbd5e1' : '#475569';
 
       if (!subjTotals) {
         subjTotals = {};
-        SUBJECTS.forEach((s) => { subjTotals[s] = 0; });
+        subjectsList.forEach((s) => { subjTotals[s] = 0; });
         state.studyLogs.forEach((l) => {
           if (subjTotals[l.subject] !== undefined) subjTotals[l.subject] += Number(l.hours) || 0;
         });
@@ -3409,10 +3618,10 @@
         subjectProgressChartInstance = new Chart(sCtx, {
           type: 'bar',
           data: {
-            labels: SUBJECTS.map((s) => s.split(' ')[0]),
+            labels: subjectsList.map((s) => s.split(' ')[0]),
             datasets: [{
               label: 'Hours',
-              data: SUBJECTS.map((s) => Math.round(subjTotals[s] * 100) / 100),
+              data: subjectsList.map((s) => Math.round((subjTotals[s] || 0) * 100) / 100),
               backgroundColor: '#1d4ed8',
               borderRadius: 6
             }]
